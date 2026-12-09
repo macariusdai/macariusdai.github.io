@@ -1,0 +1,524 @@
+/* =========================================
+   1. BLUE THEME VARIABLES (DARK & LIGHT)
+   ========================================= */
+:root {
+  /* Reusable transition timing for smooth color switching between themes */
+  --transition-theme: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Color palette variables applied when data-theme="dark" is active */
+[data-theme="dark"] {
+  --bg-primary: #060d1f;                    /* Deep midnight navy background */
+  --bg-secondary: #0b1633;                  /* Slightly lighter navy for alternating sections */
+  --bg-card: rgba(16, 31, 68, 0.72);        /* Translucent slate-blue card surface */
+  --text-primary: #f0f6ff;                  /* Crisp ice-white primary text */
+  --text-secondary: #9bb2d8;                /* Muted steel-blue secondary text */
+  --accent-primary: #3b82f6;                /* Vibrant royal blue accent */
+  --accent-secondary: #06b6d4;              /* Electric cyan secondary accent */
+  --accent-glow: rgba(59, 130, 246, 0.35);  /* Soft blue shadow glow */
+  --border-color: rgba(96, 165, 250, 0.2);  /* Subtle translucent blue border */
+  --nav-bg: rgba(6, 13, 31, 0.8);           /* Translucent dark navbar background */
+}
+
+/* Color palette variables applied when data-theme="light" is active */
+[data-theme="light"] {
+  --bg-primary: #f4f8ff;                    /* Soft ice-blue white background */
+  --bg-secondary: #e6effe;                  /* Pale sky-blue alternating section background */
+  --bg-card: rgba(255, 255, 255, 0.88);     /* Frosted white card surface */
+  --text-primary: #0c1b3a;                  /* Deep navy primary text */
+  --text-secondary: #435980;                /* Slate-blue secondary text */
+  --accent-primary: #1d4ed8;                /* Rich cobalt blue accent */
+  --accent-secondary: #0284c7;              /* Deep ocean cyan secondary accent */
+  --accent-glow: rgba(29, 78, 216, 0.2);    /* Soft cobalt shadow glow */
+  --border-color: rgba(29, 78, 216, 0.16);  /* Subtle blue-tinted border */
+  --nav-bg: rgba(244, 248, 255, 0.85);      /* Translucent light navbar background */
+}
+
+/* =========================================
+   2. RESET & BASE STYLES
+   ========================================= */
+* {
+  box-sizing: border-box; /* Includes padding and border in element's total width/height */
+  margin: 0;              /* Removes default browser margins */
+  padding: 0;             /* Removes default browser padding */
+}
+
+html {
+  scroll-behavior: smooth; /* Enables smooth scrolling when clicking anchor links */
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; /* Clean system sans-serif font stack */
+  background-color: var(--bg-primary); /* Applies theme background color */
+  color: var(--text-primary);          /* Applies theme text color */
+  line-height: 1.7;                    /* Sets comfortable reading line spacing */
+  overflow-x: hidden;                  /* Prevents horizontal scrollbars from off-screen animations */
+  transition: var(--transition-theme); /* Smoothly fades colors when toggling theme */
+}
+
+.container {
+  width: min(1140px, 90%); /* Caps width at 1140px while keeping 5% side margins on small screens */
+  margin: 0 auto;          /* Centers container horizontally */
+}
+
+.section {
+  position: relative;                  /* Establishes positioning context for decorative overlays */
+  padding: 6.5rem 0;                   /* Adds generous vertical spacing top and bottom */
+  transition: var(--transition-theme); /* Smoothly fades section background on theme change */
+}
+
+.alt-bg {
+  background-color: var(--bg-secondary); /* Applies alternating section background color */
+}
+
+/* =========================================
+   3. TOP SCROLL PROGRESS & NAVBAR
+   ========================================= */
+.scroll-progress {
+  position: fixed; /* Pins bar to the top of the viewport */
+  top: 0;          /* Aligns to very top edge */
+  left: 0;         /* Starts from left edge */
+  height: 3px;     /* Sets slim 3px bar height */
+  width: 0%;       /* Initial width updated dynamically by JavaScript */
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); /* Blue-to-cyan gradient fill */
+  z-index: 1001;   /* Places bar above the sticky navbar */
+  transition: width 0.1s linear; /* Smoothly interpolates width updates */
+}
+
+.navbar {
+  position: sticky;                            /* Keeps navbar fixed at top while scrolling */
+  top: 0;                                      /* Sticks to top of viewport */
+  z-index: 1000;                               /* Ensures navbar stays above page content */
+  backdrop-filter: blur(14px);                 /* Applies frosted-glass blur to content behind navbar */
+  background: var(--nav-bg);                   /* Applies translucent theme background */
+  border-bottom: 1px solid var(--border-color);/* Adds subtle bottom divider line */
+  transition: var(--transition-theme);         /* Smooth theme transition */
+}
+
+.nav-content {
+  display: flex;                  /* Arranges logo, links, and toggle button in a row */
+  align-items: center;            /* Vertically centers items */
+  justify-content: space-between; /* Pushes logo left, links center, toggle right */
+  height: 72px;                   /* Sets fixed navbar height */
+}
+
+.logo {
+  font-weight: 800;             /* Extra-bold font weight */
+  font-size: 1.35rem;           /* Slightly larger brand text */
+  letter-spacing: 0.08em;       /* Adds tracking between uppercase letters */
+  color: var(--text-primary);   /* Matches primary theme text color */
+  text-decoration: none;        /* Removes default link underline */
+}
+
+.logo span {
+  color: var(--accent-primary); /* Highlights the trailing period in accent blue */
+}
+
+.nav-links {
+  display: flex; /* Aligns navigation links horizontally */
+  gap: 2rem;     /* Adds spacing between links */
+}
+
+.nav-links a {
+  color: var(--text-secondary); /* Muted link color */
+  text-decoration: none;        /* Removes underline */
+  font-weight: 500;             /* Medium font weight */
+  font-size: 0.95rem;           /* Slightly compact nav font size */
+  transition: color 0.25s ease; /* Smooth color transition on hover */
+}
+
+.nav-links a:hover {
+  color: var(--accent-primary); /* Highlights link in primary blue on hover */
+}
+
+.theme-btn {
+  background: var(--bg-card);               /* Card surface background */
+  border: 1px solid var(--border-color);    /* Subtle theme border */
+  color: var(--text-primary);               /* Icon color */
+  width: 42px;                              /* Fixed circular width */
+  height: 42px;                             /* Fixed circular height */
+  border-radius: 50%;                       /* Makes button a perfect circle */
+  cursor: pointer;                          /* Displays pointer hand on hover */
+  display: grid;                            /* Uses CSS Grid to center emoji icon */
+  place-items: center;                      /* Centers icon horizontally and vertically */
+  font-size: 1.1rem;                        /* Sets emoji size */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, var(--transition-theme); /* Smooth hover & theme transitions */
+}
+
+.theme-btn:hover {
+  transform: rotate(18deg) scale(1.06);      /* Gently tilts and enlarges button on hover */
+  box-shadow: 0 0 16px var(--accent-glow);   /* Adds blue ambient glow on hover */
+}
+
+[data-theme="dark"] .icon-moon { display: none; } /* Hides moon icon when dark mode is active */
+[data-theme="light"] .icon-sun { display: none; } /* Hides sun icon when light mode is active */
+
+/* =========================================
+   4. HERO SECTION
+   ========================================= */
+.hero {
+  min-height: calc(100vh - 72px); /* Fills remaining viewport height below the 72px navbar */
+  display: flex;                  /* Enables vertical centering */
+  align-items: center;            /* Vertically centers hero grid */
+  overflow: hidden;               /* Clips decorative orbs so they don't overflow */
+}
+
+.glow-orb {
+  position: absolute;                                   /* Positions orbs freely inside hero */
+  border-radius: 50%;                                   /* Circular shape */
+  filter: blur(90px);                                   /* Heavy blur creates soft ambient glow */
+  z-index: 0;                                           /* Places orbs behind text content */
+  pointer-events: none;                                 /* Prevents orbs from blocking mouse clicks */
+  animation: floatOrb 9s ease-in-out infinite alternate;/* Continuously drifts orbs back and forth */
+}
+
+.orb-1 {
+  width: 380px;                        /* Orb diameter */
+  height: 380px;                       /* Orb height */
+  background: var(--accent-primary);   /* Primary blue color */
+  opacity: 0.22;                       /* Subtle transparency */
+  top: -60px;                          /* Positions near top edge */
+  left: -80px;                         /* Positions near left edge */
+}
+
+.orb-2 {
+  width: 320px;                        /* Orb diameter */
+  height: 320px;                       /* Orb height */
+  background: var(--accent-secondary); /* Secondary cyan color */
+  opacity: 0.18;                       /* Subtle transparency */
+  bottom: 20px;                        /* Positions near bottom edge */
+  right: -60px;                        /* Positions near right edge */
+  animation-delay: -4s;                /* Offsets animation phase so orbs move asynchronously */
+}
+
+@keyframes floatOrb {
+  from { transform: translate(0, 0) scale(1); }         /* Starting position and scale */
+  to { transform: translate(35px, -30px) scale(1.1); }  /* Drifted position and slight expansion */
+}
+
+.hero-grid {
+  position: relative;                    /* Places content above background orbs */
+  z-index: 1;                            /* Stacks above z-index: 0 orbs */
+  display: grid;                         /* Uses CSS Grid for two-column hero layout */
+  grid-template-columns: 1.2fr 0.8fr;    /* Allocates 60% width to text, 40% to preview card */
+  gap: 3rem;                             /* Space between columns */
+  align-items: center;                   /* Vertically aligns both columns */
+}
+
+.badge, .eyebrow {
+  display: inline-block;               /* Allows margin-bottom on inline text */
+  font-size: 0.8rem;                   /* Small label size */
+  font-weight: 700;                    /* Bold weight */
+  text-transform: uppercase;           /* Converts label to all caps */
+  letter-spacing: 0.12em;              /* Widens letter spacing */
+  color: var(--accent-secondary);      /* Highlights label in cyan accent */
+  margin-bottom: 1rem;                 /* Adds spacing below label */
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem); /* Fluidly scales heading between 2.2rem and 3.6rem */
+  line-height: 1.15;                       /* Tight line height for large display typography */
+  margin-bottom: 1.25rem;                  /* Space below heading */
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); /* Blue-to-cyan gradient */
+  -webkit-background-clip: text;           /* Clips background gradient to the text shape */
+  -webkit-text-fill-color: transparent;    /* Makes text fill transparent so gradient shows through */
+}
+
+.lead {
+  font-size: 1.15rem;           /* Larger introductory paragraph text */
+  color: var(--text-secondary); /* Secondary muted color */
+  margin-bottom: 2rem;          /* Space above CTA buttons */
+  max-width: 56ch;              /* Caps line length at ~56 characters for readability */
+}
+
+.hero-actions {
+  display: flex;   /* Arranges buttons side-by-side */
+  flex-wrap: wrap; /* Allows buttons to wrap on narrow screens */
+  gap: 1rem;       /* Space between buttons */
+}
+
+.btn {
+  padding: 0.85rem 1.6rem; /* Comfortable button padding */
+  border-radius: 10px;     /* Rounded corners */
+  font-weight: 600;        /* Semi-bold label */
+  text-decoration: none;   /* Removes link underline */
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease; /* Smooth hover lift */
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); /* Blue gradient fill */
+  color: #ffffff;                          /* White text for strong contrast */
+  box-shadow: 0 8px 24px var(--accent-glow);/* Ambient blue shadow */
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);              /* Lifts button slightly upward on hover */
+  box-shadow: 0 12px 30px var(--accent-glow);/* Intensifies shadow on hover */
+}
+
+.btn-outline {
+  border: 1px solid var(--border-color); /* Subtle theme border */
+  color: var(--text-primary);            /* Theme text color */
+  background: var(--bg-card);            /* Translucent card background */
+}
+
+.btn-outline:hover {
+  transform: translateY(-3px);          /* Lifts button slightly upward on hover */
+  border-color: var(--accent-primary);  /* Highlights border in blue */
+}
+
+.hero-card {
+  background: var(--bg-card);                   /* Frosted translucent card background */
+  border: 1px solid var(--border-color);        /* Subtle theme border */
+  border-radius: 18px;                          /* Rounded card corners */
+  padding: 2rem;                                /* Inner card spacing */
+  backdrop-filter: blur(12px);                  /* Blurs background elements behind card */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);  /* Soft elevation shadow */
+}
+
+.card-header {
+  display: flex;         /* Aligns window dots horizontally */
+  gap: 8px;              /* Space between dots */
+  margin-bottom: 1.5rem; /* Space below header dots */
+}
+
+.dot {
+  width: 11px;                       /* Dot width */
+  height: 11px;                      /* Dot height */
+  border-radius: 50%;                /* Circular dot */
+  background: var(--accent-primary); /* Blue accent color */
+  opacity: 0.6;                      /* Semi-transparent styling */
+}
+
+.mono-snippet {
+  font-family: Georgia, "Times New Roman", serif; /* Editorial serif font for quote contrast */
+  font-style: italic;                             /* Italicized quote text */
+  font-size: 1.3rem;                              /* Prominent quote font size */
+  color: var(--text-primary);                     /* Primary theme text color */
+  margin-bottom: 1.5rem;                          /* Space above card footer */
+}
+
+.card-footer {
+  display: flex;                               /* Aligns metadata labels */
+  justify-content: space-between;              /* Pushes labels to opposite ends */
+  font-size: 0.85rem;                          /* Small footer text */
+  color: var(--accent-secondary);              /* Cyan accent color */
+  border-top: 1px solid var(--border-color);   /* Thin divider line above footer */
+  padding-top: 1rem;                           /* Space between divider and text */
+}
+
+/* =========================================
+   5. ANIMATED SECTION TRANSITIONS
+   ========================================= */
+.section-divider {
+  position: relative;   /* Establishes stacking context */
+  width: 100%;          /* Spans full viewport width */
+  height: 90px;         /* Height of wave transition */
+  margin-top: -90px;    /* Overlaps bottom of hero section seamlessly */
+  overflow: hidden;     /* Hides horizontal overflow of 200%-wide SVG */
+  z-index: 2;           /* Places wave above hero background orbs */
+  pointer-events: none; /* Prevents SVG from intercepting clicks */
+}
+
+.section-divider svg {
+  width: 200%;    /* Double width allows seamless horizontal looping */
+  height: 100%;   /* Fills divider height */
+  display: block; /* Removes inline bottom whitespace */
+}
+
+.wave-back {
+  fill: var(--accent-primary);            /* Colors back wave with primary blue */
+  opacity: 0.25;                          /* Makes back wave translucent */
+  animation: waveSlide 14s linear infinite;/* Slowly scrolls wave leftwards */
+}
+
+.wave-front {
+  fill: var(--bg-secondary);                      /* Matches next section's background color */
+  transition: fill 0.4s ease;                     /* Smoothly updates fill on theme toggle */
+  animation: waveSlide 9s linear infinite reverse;/* Scrolls front wave in opposite direction */
+}
+
+@keyframes waveSlide {
+  0% { transform: translateX(0); }      /* Starts at default position */
+  100% { transform: translateX(-50%); } /* Shifts left by half its 200% width for seamless loop */
+}
+
+.angled-transition {
+  height: 70px; /* Height of diagonal wedge */
+  background: linear-gradient(to bottom right, var(--bg-secondary) 49%, var(--bg-primary) 51%); /* Creates crisp diagonal cut between sections */
+  transition: var(--transition-theme); /* Updates gradient colors smoothly when toggling theme */
+}
+
+/* =========================================
+   6. FEATURED QUOTE & CARDS
+   ========================================= */
+.section-title {
+  text-align: center;   /* Centers section heading and eyebrow */
+  margin-bottom: 3.5rem;/* Space below section header */
+}
+
+.section-title h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem); /* Fluidly scales section heading */
+}
+
+.featured-quote {
+  max-width: 860px;                              /* Limits line width for comfortable reading */
+  margin: 0 auto;                                /* Centers blockquote horizontally */
+  padding: 2.75rem;                              /* Generous internal padding */
+  border-radius: 20px;                           /* Rounded corners */
+  background: var(--bg-card);                    /* Theme card background */
+  border: 1px solid var(--border-color);         /* Subtle border */
+  border-left: 5px solid var(--accent-primary);  /* Thick blue accent bar on the left edge */
+  font-size: 1.2rem;                             /* Slightly enlarged body text */
+  line-height: 1.9;                              /* Extra line spacing for classical prose */
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);   /* Soft drop shadow */
+}
+
+.cards-grid {
+  display: grid;                                             /* Uses CSS Grid for card layout */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));/* Automatically fits as many 240px+ columns as space allows */
+  gap: 1.5rem;                                               /* Space between cards */
+}
+
+.feature-card {
+  background: var(--bg-card);            /* Card surface background */
+  border: 1px solid var(--border-color); /* Subtle border */
+  border-radius: 16px;                   /* Rounded corners */
+  padding: 2rem;                         /* Internal spacing */
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; /* Smooth hover elevation */
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);               /* Lifts card upward on hover */
+  border-color: var(--accent-primary);       /* Highlights border in primary blue */
+  box-shadow: 0 15px 35px var(--accent-glow);/* Casts blue glow shadow */
+}
+
+.card-num {
+  font-size: 0.9rem;            /* Small index number */
+  font-weight: 800;             /* Extra-bold weight */
+  color: var(--accent-primary); /* Primary blue color */
+  margin-bottom: 0.75rem;       /* Space below number */
+}
+
+.feature-card h3 {
+  margin-bottom: 0.75rem; /* Space below card title */
+  font-size: 1.2rem;      /* Card heading size */
+}
+
+.feature-card p {
+  color: var(--text-secondary); /* Muted secondary text color */
+  font-size: 0.98rem;           /* Slightly refined paragraph size */
+}
+
+/* =========================================
+   7. SPLIT NARRATIVE & PULSE RINGS
+   ========================================= */
+.split-layout {
+  display: grid;                  /* Two-column layout */
+  grid-template-columns: 1fr 1fr; /* Equal 50/50 split */
+  gap: 3rem;                      /* Space between columns */
+  align-items: center;            /* Vertically centers content */
+}
+
+.split-layout p {
+  color: var(--text-secondary); /* Secondary text color */
+  margin-top: 1rem;             /* Space between paragraphs */
+  font-size: 1.05rem;           /* Comfortable body size */
+}
+
+.pulse-visual {
+  position: relative;  /* Establishes positioning context for concentric rings */
+  height: 280px;       /* Container height */
+  display: grid;       /* Uses CSS Grid to center badge and rings */
+  place-items: center; /* Centers all child elements */
+}
+
+.ring {
+  position: absolute;                        /* Stacks rings on top of one another */
+  border-radius: 50%;                        /* Makes each ring circular */
+  border: 1px solid var(--accent-primary);   /* Thin blue ring outline */
+  animation: pulseRing 4s ease-out infinite; /* Continuously expands and fades out */
+}
+
+.ring-1 { width: 140px; height: 140px; animation-delay: 0s; }   /* Innermost ring starting immediately */
+.ring-2 { width: 200px; height: 200px; animation-delay: 1.3s; } /* Middle ring delayed by 1.3s */
+.ring-3 { width: 260px; height: 260px; animation-delay: 2.6s; } /* Outer ring delayed by 2.6s */
+
+@keyframes pulseRing {
+  0% { transform: scale(0.85); opacity: 0.75; } /* Starts slightly compact and visible */
+  100% { transform: scale(1.2); opacity: 0; }   /* Expands outward and fades to transparent */
+}
+
+.core-badge {
+  position: relative;                       /* Keeps badge above expanding rings */
+  z-index: 1;                               /* Stacks above rings */
+  width: 130px;                             /* Circle width */
+  height: 130px;                            /* Circle height */
+  border-radius: 50%;                       /* Circular shape */
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); /* Blue-to-cyan gradient */
+  color: #fff;                              /* White label text */
+  display: grid;                            /* Centers text inside circle */
+  place-items: center;                      /* Centers text horizontally and vertically */
+  text-align: center;                       /* Centers multi-line text */
+  font-weight: 700;                         /* Bold text */
+  font-size: 0.9rem;                        /* Compact badge font size */
+  box-shadow: 0 0 30px var(--accent-glow);  /* Ambient blue glow */
+}
+
+/* =========================================
+   8. SCROLL REVEAL ANIMATIONS
+   ========================================= */
+.reveal {
+  opacity: 0; /* Hides element before it scrolls into view */
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); /* Smooth spring-like entrance curve */
+  transition-delay: var(--delay, 0s); /* Uses custom inline --delay variable if defined, else 0s */
+}
+
+.fade-up { transform: translateY(40px); }    /* Starts 40px below final position */
+.fade-left { transform: translateX(40px); }  /* Starts 40px to the right of final position */
+.fade-right { transform: translateX(-40px); }/* Starts 40px to the left of final position */
+.zoom-in { transform: scale(0.93); }         /* Starts slightly scaled down */
+
+.reveal.is-visible {
+  opacity: 1;                          /* Fades element to full visibility */
+  transform: translate(0, 0) scale(1); /* Resets element to its natural position and scale */
+}
+
+/* =========================================
+   9. FOOTER & RESPONSIVE
+   ========================================= */
+.footer {
+  padding: 2.5rem 0;                         /* Vertical footer padding */
+  border-top: 1px solid var(--border-color); /* Subtle top border line */
+  font-size: 0.92rem;                        /* Slightly smaller footer text */
+  color: var(--text-secondary);              /* Muted text color */
+}
+
+.footer-content {
+  display: flex;                  /* Arranges copyright and back-to-top link horizontally */
+  justify-content: space-between; /* Pushes items to opposite edges */
+  align-items: center;            /* Vertically centers items */
+  flex-wrap: wrap;                /* Allows wrapping on small screens */
+  gap: 1rem;                      /* Space between wrapped items */
+}
+
+.back-top {
+  color: var(--accent-primary); /* Primary blue link color */
+  text-decoration: none;        /* Removes underline */
+  font-weight: 600;             /* Semi-bold weight */
+}
+
+/* Responsive breakpoint for tablets and mobile phones */
+@media (max-width: 820px) {
+  .hero-grid, .split-layout {
+    grid-template-columns: 1fr; /* Stacks two-column grids into a single vertical column */
+  }
+  .nav-links {
+    display: none; /* Hides desktop navigation links on narrow screens */
+  }
+}

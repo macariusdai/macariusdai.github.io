@@ -1,0 +1,282 @@
+<!-- Declares the document type and version of HTML (HTML5) -->
+<!DOCTYPE html>
+<!-- Root element setting the language to English and initial theme attribute to dark -->
+<html lang="en" data-theme="dark">
+<!-- Contains metadata and links to external resources -->
+<head>
+  <!-- Sets character encoding to UTF-8 so special characters and emojis render properly -->
+  <meta charset="UTF-8" />
+  <!-- Configures viewport scaling for responsive behavior on mobile and desktop screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Sets the title displayed in the browser tab -->
+  <title>Auctor & Elegans — Modern Editorial Showcase</title>
+  <!-- Links the external CSS stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+<!-- Closes the head section -->
+</head>
+<!-- Contains all visible webpage content -->
+<body>
+  <!-- Fixed bar at the top of the screen that fills as the user scrolls down -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Sticky top navigation header -->
+  <header class="navbar">
+    <!-- Centers navigation items and constrains maximum width -->
+    <div class="container nav-content">
+      <!-- Brand logo link that scrolls back to the hero section -->
+      <a href="#hero" class="logo">AUCTOR<span>.</span></a>
+      <!-- Navigation menu containing anchor links to page sections -->
+      <nav class="nav-links">
+        <!-- Anchor link to the full excerpt section -->
+        <a href="#featured">Excerpt</a>
+        <!-- Anchor link to the four-pillar breakdown section -->
+        <a href="#pillars">Pillars</a>
+        <!-- Anchor link to the closing narrative section -->
+        <a href="#narrative">Narrative</a>
+      <!-- Closes navigation links -->
+      </nav>
+      <!-- Interactive button to toggle between dark and light themes -->
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">
+        <!-- Sun icon displayed while in dark mode to switch to light mode -->
+        <span class="icon-sun">☀️</span>
+        <!-- Moon icon displayed while in light mode to switch to dark mode -->
+        <span class="icon-moon">🌙</span>
+      <!-- Closes theme toggle button -->
+      </button>
+    <!-- Closes navigation container -->
+    </div>
+  <!-- Closes header -->
+  </header>
+
+  <!-- Primary full-height hero section -->
+  <section id="hero" class="hero section">
+    <!-- Decorative blurred blue background orb (top-left) -->
+    <div class="glow-orb orb-1"></div>
+    <!-- Decorative blurred cyan background orb (bottom-right) -->
+    <div class="glow-orb orb-2"></div>
+    <!-- Two-column grid layout for the hero text and preview card -->
+    <div class="container hero-grid">
+      <!-- Left column animated upward on scroll/load -->
+      <div class="reveal fade-up">
+        <!-- Small uppercase category label -->
+        <span class="badge">Classical Typography & Motion</span>
+        <!-- Main page heading featuring the opening sentence and gradient highlight -->
+        <h1>Lorem ipsum dolor sit amet, <span class="text-gradient">consectetur adipiscing</span> elit.</h1>
+        <!-- Supporting subtitle paragraph using the second and third sentences -->
+        <p class="lead">
+          Nulla in risus id mauris ornare ullamcorper. Maecenas placerat arcu vel eros gravida, id auctor quam eleifend.
+        </p>
+        <!-- Container for primary and secondary call-to-action buttons -->
+        <div class="hero-actions">
+          <!-- Primary gradient button linking to the full quote -->
+          <a href="#featured" class="btn btn-primary">Explore Passage</a>
+          <!-- Outlined button linking to the clause breakdown -->
+          <a href="#pillars" class="btn btn-outline">View Breakdown</a>
+        <!-- Closes button wrapper -->
+        </div>
+      <!-- Closes left hero column -->
+      </div>
+
+      <!-- Right column glassmorphic quote card animated from the right with a 0.2s delay -->
+      <div class="hero-card reveal fade-left" style="--delay: 0.2s">
+        <!-- Decorative window-control dots header -->
+        <div class="card-header">
+          <!-- First decorative dot -->
+          <span class="dot"></span>
+          <!-- Second decorative dot -->
+          <span class="dot"></span>
+          <!-- Third decorative dot -->
+          <span class="dot"></span>
+        <!-- Closes card header -->
+        </div>
+        <!-- Highlighted excerpt quote inside the card -->
+        <p class="mono-snippet">
+          "Nunc interdum luctus felis in ornare. Donec non libero in libero consectetur suscipit."
+        </p>
+        <!-- Card footer displaying metadata labels -->
+        <div class="card-footer">
+          <!-- Left footer label -->
+          <span>Section 01</span>
+          <!-- Right footer label -->
+          <span>— Liber Primus</span>
+        <!-- Closes card footer -->
+        </div>
+      <!-- Closes hero card -->
+      </div>
+    <!-- Closes hero grid container -->
+    </div>
+  <!-- Closes hero section -->
+  </section>
+
+  <!-- Animated dual-wave SVG divider transitioning between Hero and Featured sections -->
+  <div class="section-divider" aria-hidden="true">
+    <!-- Scalable Vector Graphic spanning the full width -->
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <!-- Semi-transparent background wave path -->
+      <path class="wave wave-back" d="M0,64 C360,120 1080,0 1440,64 L1440,120 L0,120 Z"></path>
+      <!-- Foreground wave path matching the next section's background color -->
+      <path class="wave wave-front" d="M0,80 C480,10 960,130 1440,48 L1440,120 L0,120 Z"></path>
+    <!-- Closes SVG -->
+    </svg>
+  <!-- Closes wave divider -->
+  </div>
+
+  <!-- Second section displaying the complete unedited paragraph -->
+  <section id="featured" class="section alt-bg">
+    <!-- Centers section content -->
+    <div class="container">
+      <!-- Centered section header animated upward -->
+      <div class="section-title reveal fade-up">
+        <!-- Small uppercase section label -->
+        <span class="eyebrow">The Complete Text</span>
+        <!-- Section heading -->
+        <h2>Curabitur Vulputate Eros</h2>
+      <!-- Closes section title -->
+      </div>
+
+      <!-- Blockquote card containing the entire user-provided paragraph, animated with zoom-in -->
+      <blockquote class="featured-quote reveal zoom-in">
+        <!-- Full paragraph text -->
+        <p>
+          “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla in risus id mauris ornare ullamcorper.
+          Maecenas placerat arcu vel eros gravida, id auctor quam eleifend. Nunc interdum luctus felis in ornare.
+          Donec non libero in libero consectetur suscipit. Curabitur vulputate eros et lectus egestas, nec porttitor
+          nisi pellentesque. Ut eu malesuada nibh. Nunc placerat tortor at turpis venenatis, in porttitor erat blandit.
+          Aliquam vel elit sed felis facilisis congue. Nunc aliquet enim placerat elit egestas congue. Ut imperdiet
+          turpis sit amet risus gravida sagittis. Duis cursus lorem sem, quis placerat ex faucibus quis. Sed ut sapien
+          velit. Integer at posuere ligula, a mollis ex.”
+        </p>
+      <!-- Closes blockquote -->
+      </blockquote>
+    <!-- Closes container -->
+    </div>
+  <!-- Closes featured section -->
+  </section>
+
+  <!-- Diagonal geometric divider transitioning between Featured and Pillars sections -->
+  <div class="angled-transition" aria-hidden="true"></div>
+
+  <!-- Third section breaking the paragraph into four thematic cards -->
+  <section id="pillars" class="section">
+    <!-- Centers section content -->
+    <div class="container">
+      <!-- Centered section header animated upward -->
+      <div class="section-title reveal fade-up">
+        <!-- Small uppercase section label -->
+        <span class="eyebrow">Structural Clauses</span>
+        <!-- Section heading -->
+        <h2>Four Movements of the Passage</h2>
+      <!-- Closes section title -->
+      </div>
+
+      <!-- Responsive grid housing the four cards -->
+      <div class="cards-grid">
+        <!-- Card 1 with 0.1s staggered reveal delay -->
+        <article class="feature-card reveal fade-up" style="--delay: 0.1s">
+          <!-- Card index number -->
+          <div class="card-num">01</div>
+          <!-- Card title -->
+          <h3>Ornament & Structure</h3>
+          <!-- Sentences 2 and 3 of the passage -->
+          <p>Nulla in risus id mauris ornare ullamcorper. Maecenas placerat arcu vel eros gravida, id auctor quam eleifend.</p>
+        <!-- Closes Card 1 -->
+        </article>
+
+        <!-- Card 2 with 0.2s staggered reveal delay -->
+        <article class="feature-card reveal fade-up" style="--delay: 0.2s">
+          <!-- Card index number -->
+          <div class="card-num">02</div>
+          <!-- Card title -->
+          <h3>Freedom & Foundation</h3>
+          <!-- Sentences 4 and 5 of the passage -->
+          <p>Nunc interdum luctus felis in ornare. Donec non libero in libero consectetur suscipit.</p>
+        <!-- Closes Card 2 -->
+        </article>
+
+        <!-- Card 3 with 0.3s staggered reveal delay -->
+        <article class="feature-card reveal fade-up" style="--delay: 0.3s">
+          <!-- Card index number -->
+          <div class="card-num">03</div>
+          <!-- Card title -->
+          <h3>Balance & Flow</h3>
+          <!-- Sentences 6 and 7 of the passage -->
+          <p>Curabitur vulputate eros et lectus egestas, nec porttitor nisi pellentesque. Ut eu malesuada nibh.</p>
+        <!-- Closes Card 3 -->
+        </article>
+
+        <!-- Card 4 with 0.4s staggered reveal delay -->
+        <article class="feature-card reveal fade-up" style="--delay: 0.4s">
+          <!-- Card index number -->
+          <div class="card-num">04</div>
+          <!-- Card title -->
+          <h3>Resolution & Poise</h3>
+          <!-- Final three sentences of the passage -->
+          <p>Duis cursus lorem sem, quis placerat ex faucibus quis. Sed ut sapien velit. Integer at posuere ligula, a mollis ex.</p>
+        <!-- Closes Card 4 -->
+        </article>
+      <!-- Closes cards grid -->
+      </div>
+    <!-- Closes container -->
+    </div>
+  <!-- Closes pillars section -->
+  </section>
+
+  <!-- Fourth section featuring a split text and animated radar-pulse visual -->
+  <section id="narrative" class="section alt-bg">
+    <!-- Two-column split layout container -->
+    <div class="container split-layout">
+      <!-- Left text column sliding in from the left -->
+      <div class="reveal fade-right">
+        <!-- Small uppercase section label -->
+        <span class="eyebrow">Closing Cadence</span>
+        <!-- Section heading -->
+        <h2>Ut Imperdiet Turpis Sit Amet</h2>
+        <!-- First paragraph of closing sentences -->
+        <p>
+          Nunc placerat tortor at turpis venenatis, in porttitor erat blandit. Aliquam vel elit sed felis facilisis congue.
+          Nunc aliquet enim placerat elit egestas congue.
+        </p>
+        <!-- Second paragraph of closing sentences -->
+        <p>
+          Ut imperdiet turpis sit amet risus gravida sagittis. Duis cursus lorem sem, quis placerat ex faucibus quis.
+          Sed ut sapien velit. Integer at posuere ligula, a mollis ex.
+        </p>
+      <!-- Closes left text column -->
+      </div>
+
+      <!-- Right visual column sliding in from the right -->
+      <div class="pulse-visual reveal fade-left">
+        <!-- First expanding concentric ring -->
+        <div class="ring ring-1"></div>
+        <!-- Second expanding concentric ring -->
+        <div class="ring ring-2"></div>
+        <!-- Third expanding concentric ring -->
+        <div class="ring ring-3"></div>
+        <!-- Central gradient circle badge -->
+        <div class="core-badge">Integer at<br />posuere ligula</div>
+      <!-- Closes pulse visual -->
+      </div>
+    <!-- Closes split layout container -->
+    </div>
+  <!-- Closes narrative section -->
+  </section>
+
+  <!-- Page footer -->
+  <footer class="footer">
+    <!-- Flexbox container aligning footer text and back-to-top link -->
+    <div class="container footer-content">
+      <!-- Brand signature and closing line -->
+      <p><strong>AUCTOR.</strong> — Sed ut sapien velit. Integer at posuere ligula, a mollis ex.</p>
+      <!-- Smooth scroll link returning to the top hero section -->
+      <a href="#hero" class="back-top">Back to top ↑</a>
+    <!-- Closes footer container -->
+    </div>
+  <!-- Closes footer -->
+  </footer>
+
+  <!-- Links external JavaScript file at the end of body so DOM elements load first -->
+  <script src="script.js"></script>
+<!-- Closes body -->
+</body>
+<!-- Closes HTML document -->
+</html>
